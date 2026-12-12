@@ -18,6 +18,9 @@ assert len(ENTRY.split()) <= 25, len(ENTRY.split())
 assert "\n" not in ENTRY  # one line only
 assert ENTRY.startswith("Tip: Save")
 assert "47 unread emails" in ENTRY and ENTRY.endswith("respawns after lunch.")
+# Revision after running it: one sentence, save-point voice up front,
+# counts in the middle, respawn turn last — nothing to trim further.
+assert ENTRY.count(".") == 1
 
 out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
 out.mkdir(parents=True, exist_ok=True)
